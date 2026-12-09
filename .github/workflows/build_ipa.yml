@@ -1,0 +1,38 @@
+name: Build TrollStore IPA
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main, master ]
+
+jobs:
+  build:
+    runs-on: macos-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install XcodeGen
+        run: brew install xcodegen
+
+      - name: Generate Xcode project & build IPA
+        run: |
+          cd "新建文件夹/ios_app"
+          xcodegen generate
+          xcodebuild -project RemoteShutdown.xcodeproj \
+            -scheme RemoteShutdown \
+            -configuration Release \
+            -sdk iphoneos \
+            CODE_SIGN_IDENTITY="" \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGNING_ALLOWED=NO \
+            CONFIGURATION_BUILD_DIR="$PWD/build"
+          mkdir -p Payload
+          cp -R build/RemoteShutdown.app Payload/
+          zip -qr ../../RemoteShutdown-TrollStore.ipa Payload
+
+      - name: Upload IPA Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: RemoteShutdown-TrollStore-IPA
+          path: RemoteShutdown-TrollStore.ipa
