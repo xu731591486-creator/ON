@@ -1,0 +1,5 @@
+{
+  "port": 8899,
+  "token": "change_me_123",
+  "shutdown_delay_seconds": 3
+}

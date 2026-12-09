@@ -1,0 +1,22 @@
+name: RemoteShutdown
+options:
+  bundleIdPrefix: com.local.remoteshutdown
+  deploymentTarget:
+    iOS: "14.0"
+targets:
+  RemoteShutdown:
+    type: application
+    platform: iOS
+    sources:
+      - RemoteShutdownApp.swift
+      - ContentView.swift
+    info:
+      path: Info.plist
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.local.remoteshutdown.app
+        INFOPLIST_FILE: Info.plist
+        CODE_SIGN_IDENTITY: ""
+        CODE_SIGNING_REQUIRED: NO
+        CODE_SIGNING_ALLOWED: NO
+        GENERATE_INFOPLIST_FILE: NO
